@@ -18,3 +18,5 @@ export const registerSchema = z
     error: "As senhas não coincidem",
     path: ["confirmPassword"],
   })
+
+export type RegisterSchema = z.infer<typeof registerSchema>
