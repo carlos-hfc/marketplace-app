@@ -1,18 +1,33 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 
+import { useRegisterMutation } from "@/shared/queries/auth/use-register.mutation"
+
 import { RegisterSchema, registerSchema } from "./register.schema"
 
 export function useRegisterViewModel() {
+  const { mutateAsync } = useRegisterMutation()
+
   const {
     control,
     handleSubmit,
     formState: { errors },
   } = useForm<RegisterSchema>({
     resolver: zodResolver(registerSchema),
+    defaultValues: {
+      confirmPassword: "123456",
+      password: "123456",
+      email: "test@example.com",
+      name: "John Doe",
+      phone: "11111111111",
+    },
   })
 
-  const onSubmit = handleSubmit(() => {})
+  const onSubmit = handleSubmit(async data => {
+    const { confirmPassword, ...registerData } = data
+
+    await mutateAsync(registerData)
+  })
 
   return {
     control,
