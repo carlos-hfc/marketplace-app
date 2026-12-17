@@ -7,7 +7,10 @@ import { KeyboardContainer } from "@/shared/components/keyboard-container"
 
 import { useLoginViewModel } from "./use-login.view-model"
 
-export function LoginView({ control }: ReturnType<typeof useLoginViewModel>) {
+export function LoginView({
+  control,
+  onSubmit,
+}: ReturnType<typeof useLoginViewModel>) {
   return (
     <KeyboardContainer>
       <View className="flex-1 items-center justify-center px-10">
@@ -16,7 +19,7 @@ export function LoginView({ control }: ReturnType<typeof useLoginViewModel>) {
           subtitle="Informe o seu e-mail e senha para entrar"
         />
 
-        <View className="w-full">
+        <View className="w-full gap-5">
           <InputController
             control={control}
             name="email"
@@ -34,6 +37,10 @@ export function LoginView({ control }: ReturnType<typeof useLoginViewModel>) {
             secureTextEntry
           />
         </View>
+
+        <TouchableOpacity onPress={() => onSubmit()}>
+          <Text>Registrar</Text>
+        </TouchableOpacity>
 
         <TouchableOpacity onPress={() => router.push("register")}>
           <Text>Registro</Text>
